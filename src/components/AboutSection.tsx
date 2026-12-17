@@ -50,16 +50,7 @@ export function AboutSection() {
             Estácio de Sá (concluído em 2026), com atuação profissional centrada na sustentação de
             ambientes tecnológicos e desenvolvimento com banco de dados Oracle.
           </p>
-          <p>
-            Experiência em atendimentos presenciais e remotos, utilizando ferramentas como AnyDesk e
-            TeamViewer, solucionando problemas de hardware, software e redes de computadores.
-            Vivência com GLPI para abertura, registro e acompanhamento de chamados por e-mail e
-            telefone, incluindo classificação de complexidade e definição de níveis de prioridade.
-            Especialista em resolução de problemas, integrando conhecimentos em bancos de dados
-            relacionais, rotinas PL/SQL, automação com Python e inteligência artificial aplicada ao
-            desenvolvimento de software.
-          </p>
-          <Disclosure title="Minha trajetória">
+          <div className="trajectory">
             <p>
               Minha trajetória combina duas bases complementares: a atuação sólida como Analista de
               Banco de Dados na <strong>Inside Technology</strong>, gerenciando ambientes{' '}
@@ -89,7 +80,7 @@ export function AboutSection() {
               pacote pela rede e firewall, e solucionar gargalos complexos diretamente na procedure
               ou na consulta SQL dentro do banco de dados.
             </p>
-          </Disclosure>
+          </div>
           <Keywords
             items={[
               'Oracle Database 19c',

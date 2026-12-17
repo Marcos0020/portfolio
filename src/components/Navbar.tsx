@@ -17,13 +17,24 @@ export function Navbar({ onOpenResumeModal }: { onOpenResumeModal: () => void })
   const toggle = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const sections = links.map(([id]) => document.getElementById(id)!);
-    const update = () =>
-      setActive(
-        sections
-          .filter((section) => section.getBoundingClientRect().top <= window.innerHeight * 0.32)
-          .at(-1)?.id ?? 'inicio',
+    // Observe the reading line without measuring every section on every scroll event.
+    let observer: IntersectionObserver | undefined;
+    const observe = () => {
+      if (!('IntersectionObserver' in window)) return;
+      observer?.disconnect();
+      const y = Math.max(90, Math.round(innerHeight * 0.32));
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) setActive(entry.target.id);
+          }
+        },
+        { rootMargin: '-' + y + 'px 0px -' + Math.max(0, innerHeight - y - 1) + 'px 0px' },
       );
-    update();
+      sections.forEach((section) => observer?.observe(section));
+    };
+    observe();
+    window.addEventListener('resize', observe);
     const desktop = matchMedia('(min-width: 73rem)');
     const close = () => setOpen(false);
     const outside = (e: PointerEvent) => {
@@ -31,10 +42,11 @@ export function Navbar({ onOpenResumeModal }: { onOpenResumeModal: () => void })
     };
     document.addEventListener('pointerdown', outside);
     desktop.addEventListener('change', close);
-    window.addEventListener('scroll', update, { passive: true });
+
     return () => {
       document.removeEventListener('pointerdown', outside);
-      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', observe);
+      observer?.disconnect();
       desktop.removeEventListener('change', close);
     };
   }, []);

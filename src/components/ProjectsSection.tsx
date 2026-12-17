@@ -1,3 +1,4 @@
+import { tilt } from '../motion';
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
@@ -31,17 +32,19 @@ export function ProjectsSection() {
         return (
           <article key={p.githubUrl} className="project">
             <div>
-              <div className="project-cover">
-                <img
-                  src={'/project-' + number + '.svg'}
-                  width="420"
-                  height="260"
-                  alt=""
-                  loading="lazy"
-                />
-                <span>
-                  0{number} / {p.category}
-                </span>
+              <div className="artboard" {...tilt}>
+                <div className="project-cover">
+                  <img
+                    src={'/project-' + number + '.svg'}
+                    width="420"
+                    height="260"
+                    alt=""
+                    loading="lazy"
+                  />
+                  <span>
+                    0{number} / {p.category}
+                  </span>
+                </div>
               </div>
               <Keywords items={p.technologies} />
             </div>

@@ -1,4 +1,5 @@
 import { portfolioData } from '../data/portfolioData';
+import { tilt } from '../motion';
 import { Heading } from './Editorial';
 export function SkillsSection() {
   return (
@@ -8,7 +9,7 @@ export function SkillsSection() {
         forte vivência em produção e entregas corporativas reais.
       </Heading>
       {portfolioData.skillCategories.map((category) => (
-        <div className="skillset" key={category.title}>
+        <div className="skillset" {...tilt} key={category.title}>
           <div>
             <h3>{category.title}</h3>
             <p>{category.skills.length} competências mapeadas</p>

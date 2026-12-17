@@ -7,6 +7,7 @@ import {
   Headset,
   BriefcaseBusiness,
 } from 'lucide-react';
+import { DataStack } from './DataStack';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import { portfolioData } from '../data/portfolioData';
 
@@ -41,7 +42,14 @@ export function HeroSection({ onOpenResumeModal }: { onOpenResumeModal: () => vo
               3 anos de experiência prática em Oracle Database em ambiente corporativo de produção
             </strong>{' '}
             e trajetória profissional em{' '}
-            <strong>Análise de Suporte N1/N2 e sustentação de sistemas</strong>.
+            <strong>Análise de Suporte N1/N2 e sustentação de sistemas</strong>. Experiência em
+            atendimentos presenciais e remotos, utilizando ferramentas como AnyDesk e TeamViewer,
+            solucionando problemas de hardware, software e redes de computadores. Vivência com GLPI
+            para abertura, registro e acompanhamento de chamados por e-mail e telefone, incluindo
+            classificação de complexidade e definição de níveis de prioridade. Especialista em
+            resolução de problemas, integrando conhecimentos em bancos de dados relacionais, rotinas
+            PL/SQL, automação com Python e inteligência artificial aplicada ao desenvolvimento de
+            software.
           </p>
           <div className="actions">
             <a className="btn primary" href="#projetos">
@@ -55,6 +63,7 @@ export function HeroSection({ onOpenResumeModal }: { onOpenResumeModal: () => vo
             <a href={personal.github} target="_blank" rel="noopener noreferrer">
               <GithubIcon /> GitHub
             </a>
+            <i aria-hidden="true">•</i>
             <a href={personal.linkedin} target="_blank" rel="noopener noreferrer">
               <LinkedinIcon /> LinkedIn
             </a>
@@ -63,15 +72,10 @@ export function HeroSection({ onOpenResumeModal }: { onOpenResumeModal: () => vo
             </span>
           </div>
         </div>
-        <figure className="illustration">
-          <img src="/stack.svg" alt="" width="640" height="540" fetchPriority="high" />
-          <figcaption>
-            <span>SYSTEM DOSSIER</span>
-            <span>ONLINE / PROD</span>
-          </figcaption>
-        </figure>
+        <DataStack />
       </div>
-      <dl className="stats" aria-label="Métricas Validadas em Produção:">
+      <p className="metrics-caption">Métricas Validadas em Produção:</p>
+      <dl className="stats">
         {metrics.map(({ icon: Icon, label, value }) => (
           <div key={value}>
             <dt>

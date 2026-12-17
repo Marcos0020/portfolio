@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" fill="none">
+<style>svg:has(> .layer:target) > .layer:not(:target){display:none}</style>
 <defs>
   <linearGradient id="edge">
     <stop stop-color="#47484c"/><stop offset=".03" stop-color="#24252a"/><stop offset=".425" stop-color="#151619"/>
@@ -53,13 +54,18 @@
       <use href="#seam" y="3" stroke="url(#copper)" stroke-width="5"/>
       <use href="#seam" y="3" stroke="#ffc096" stroke-width="1.5"/>
       <use href="#diamond" y="-16" fill="#231717" stroke="#e9632e" stroke-width="1.4"/>
+      <g transform="translate(320 -16) scale(.74 .37) rotate(45)" stroke="#ae5128" stroke-width="1.3">
+        <rect x="-75" y="-75" width="150" height="150" rx="12" fill="#231a19"/>
+        <path d="M-44 75v52M-24 75v31l21 21v20M4 75v24l27 26v21M25 75v13l58 58M46 75v36l35 35M75 41h28l34 34h15M75 14h42l29 29M75 -9h51l19 19M75 -35h56M75 -54h46l24 -24"/>
+        <g fill="#ff9657"><circle cx="-44" cy="127" r="4"/><circle cx="31" cy="146" r="4"/><circle cx="131" cy="-35" r="4"/><circle cx="146" cy="43" r="4"/></g>
+      </g>
       <use href="#seam" y="-12" stroke="#fd6525"/>
     </g>
   </g>
   <path id="cross" d="M-5 0H5M0 -5V5" stroke="#aeaeae" stroke-width="1"/>
   <g id="node"><circle r="6" stroke="#ff7335" opacity=".42"/><circle r="2.5" fill="#ff7946"/></g>
 </defs>
-<path fill="url(#grid)" mask="url(#soft)" d="M0 0H640V540H0z"/>
+<g class="layer" id="wires"><path fill="url(#grid)" mask="url(#soft)" d="M0 0H640V540H0z"/>
 <g stroke="#969699" stroke-width=".8" stroke-dasharray="3 5" opacity=".75">
   <path d="M320 12V522M75 140v260M565 140v260M134 91v329M506 91v329M40 181l560 280M40 461l560-280M320 24 46 161l274 137 274-137Z"/>
 </g>
@@ -71,7 +77,10 @@
 <use href="#cross" x="75" y="393"/><use href="#cross" x="565" y="147"/>
 <use href="#node" x="53" y="348"/><use href="#node" x="541" y="408"/><use href="#node" x="127" y="90"/><use href="#node" x="566" y="114"/>
 <use href="#node" x="140" y="467"/><use href="#node" x="564" y="256"/>
-<use href="#core" y="337"/><use href="#core" y="251"/><use href="#disk" y="165"/>
+</g>
+<g class="layer" id="bottom"><use href="#core" y="337"/></g>
+<g class="layer" id="middle"><use href="#core" y="251"/></g>
+<g class="layer" id="top"><use href="#disk" y="165"/>
 <g transform="translate(32 165) scale(.9)">
   <use href="#diamond" stroke="#121315" stroke-width="2"/>
   <use href="#diamond" y="1.5" stroke="#565659" stroke-width=".9"/>
@@ -88,4 +97,5 @@
 </g>
 <g stroke="#fc8751" stroke-width="1.2"><path d="M250 180l-33 16m25-20-33 16m24-20-33 16M390 150l33-16m-25 20 33-16m-24 20 33-16"/></g>
 <path d="M322 72v-8M503 165h8M134 165h-8M320 256v10" stroke="#ff8d54" stroke-width="2"/>
+</g>
 </svg>

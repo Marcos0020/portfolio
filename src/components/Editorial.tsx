@@ -1,3 +1,4 @@
+import { tilt } from '../motion';
 import { Plus } from 'lucide-react';
 import type { ReactNode } from 'react';
 
@@ -46,7 +47,7 @@ export function Filters({
 export function Disclosure({ title, children }: { title: ReactNode; children: ReactNode }) {
   return (
     <details>
-      <summary>
+      <summary {...tilt}>
         {title}
         <Plus />
       </summary>

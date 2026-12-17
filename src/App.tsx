@@ -1,3 +1,4 @@
+import { useAnchorLayout, useReveal } from './motion';
 import { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
@@ -12,6 +13,8 @@ import { Footer } from './components/Footer';
 import { ResumeModal } from './components/ResumeModal';
 
 export function App() {
+  useAnchorLayout();
+  useReveal();
   const [resumeModalOpen, setResumeModalOpen] = useState(false);
 
   return (

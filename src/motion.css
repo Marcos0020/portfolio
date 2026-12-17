@@ -1,0 +1,542 @@
+/* Opening • space for the full introduction */
+:root {
+  --ease-out: cubic-bezier(0.2, 0.7, 0.22, 1);
+  scroll-padding-top: calc(var(--bar) + 1px);
+}
+.opening {
+  padding-block: clamp(2.4rem, 3.6vw, 4rem) clamp(2.3rem, 3.2vw, 3.6rem);
+}
+.hello {
+  margin-block: 1.5rem 0.55rem;
+}
+.lead h1 {
+  font-size: clamp(3.5rem, 6.1vw, 5.45rem);
+}
+.role {
+  margin: 1rem 0 1.2rem;
+}
+.role span {
+  color: var(--secondary);
+}
+.summary {
+  font-size: clamp(1rem, 1.14vw, 1.07rem);
+  line-height: 1.62;
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+.summary strong {
+  color: #e0e0e2;
+  font-weight: 505;
+}
+.actions {
+  margin-top: 1.6rem;
+}
+.social {
+  margin-top: 1.1rem;
+  gap: 1rem;
+}
+.social i {
+  font: normal 0.72rem var(--mono);
+  color: var(--secondary);
+}
+.metrics-caption {
+  font: 0.75rem var(--mono);
+  color: var(--secondary);
+  margin-bottom: 0.9rem;
+}
+.trajectory {
+  margin-top: 1rem;
+}
+@media (min-width: 58.01rem) {
+  .opening {
+    grid-template-columns: 54% 46%;
+  }
+  .summary {
+    padding-right: clamp(1.5rem, 2.5vw, 2.5rem);
+  }
+  .illustration {
+    width: 108%;
+    margin: 0 -8% 0 0;
+  }
+}
+@media (min-width: 48rem) and (max-width: 65rem) {
+  .opening {
+    grid-template-columns: 55% 45%;
+    row-gap: 1.25rem;
+    grid-template-rows: auto auto min-content auto;
+  }
+  .lead {
+    display: contents;
+  }
+  .availability,
+  .hello,
+  .role,
+  .lead h1 {
+    grid-column: 1;
+  }
+  .availability {
+    align-self: end;
+  }
+  .lead h1 {
+    font-size: 6.8vw;
+  }
+  .role {
+    align-self: start;
+    margin: 0;
+    font-size: clamp(1.25rem, 2.45vw, 1.5rem);
+  }
+  .hello {
+    margin: 0;
+    align-self: end;
+  }
+  .summary,
+  .actions,
+  .social {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .summary {
+    max-width: unset;
+  }
+  .social {
+    margin-top: -1rem;
+  }
+  .illustration {
+    grid-column: 2;
+    grid-row: 1/5;
+    width: 105%;
+    margin: 0;
+  }
+  .summary {
+    margin-top: 1.2rem;
+  }
+}
+@media (max-width: 47.99rem) {
+  .opening {
+    padding-block: 1.8rem;
+    gap: 0;
+  }
+  .lead {
+    display: contents;
+  }
+  .lead h1 {
+    font-size: clamp(2.6rem, 12.6vw, 5rem);
+    align-self: flex-start;
+  }
+  .availability,
+  .hello,
+  .role,
+  .social {
+    align-self: flex-start;
+  }
+  .role {
+    font-size: clamp(1.035rem, 4.78vw, 1.48rem);
+    margin: 1rem 0 0.4rem;
+    max-width: none;
+  }
+  .role :is(span, b:last-child) {
+    display: inline;
+  }
+  .illustration {
+    order: 1;
+    width: min(95%, 24rem);
+    margin: 0.5rem auto 1.25rem;
+  }
+  .summary,
+  .actions,
+  .social {
+    order: 2;
+    width: 100%;
+  }
+  .summary {
+    line-height: 1.65;
+    font-size: 1rem;
+  }
+  .social {
+    gap: 0.35rem;
+  }
+  .social i {
+    display: none;
+  }
+}
+
+/* The wiring and three housings use the same SVG with separate fragment targets. */
+.stack-toggle {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  width: 100%;
+  gap: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.stack-scene {
+  display: block;
+  width: 100%;
+  aspect-ratio: 640/540;
+  perspective: 1050px;
+  pointer-events: none;
+}
+.stack-plane {
+  display: block;
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.plane {
+  position: absolute;
+  inset: 0;
+  user-select: none;
+  transform: translate3d(0, var(--spread, 0%), 0);
+}
+[aria-expanded='true'] .top {
+  --spread: -10%;
+}
+[aria-expanded='true'] .bottom {
+  --spread: 9%;
+}
+.stack-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font: 0.76rem var(--mono);
+  min-height: 44px;
+  padding: 0 0.7rem;
+  color: var(--ink);
+}
+.stack-toggle:focus-visible {
+  outline: none;
+}
+.stack-toggle:focus-visible .stack-action {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.stack-action svg {
+  color: var(--accent);
+  width: 1rem;
+}
+.stack-toggle:is(:hover, :focus-visible) .stack-action {
+  color: var(--accent);
+}
+.illustration figcaption {
+  inset-inline: 5%;
+  bottom: 0;
+  height: 44px;
+  align-items: center;
+  pointer-events: none;
+  font-size: clamp(0.58rem, 0.75vw, 0.69rem);
+}
+.layer-names {
+  position: absolute;
+  inset: 0 0 44px;
+  pointer-events: none;
+  font: 0.75rem var(--mono);
+  color: var(--ink);
+}
+.layer-names span {
+  position: absolute;
+  background: var(--ground);
+  border-left: 2px solid var(--accent);
+  padding: 0.3rem 0.55rem;
+}
+.layer-names span:first-child {
+  top: 8%;
+  right: 2%;
+}
+.layer-names span:nth-child(2) {
+  top: 48%;
+  left: 0;
+}
+.layer-names span:last-child {
+  bottom: 6%;
+  right: 0;
+}
+@media (max-width: 74rem) {
+  .illustration figcaption {
+    inset-inline: 0;
+    font-size: 0.58rem;
+  }
+  .layer-names {
+    font-size: 0.68rem;
+  }
+  .stack-action {
+    font-size: 0.7rem;
+  }
+}
+@media (max-width: 65rem) {
+  .illustration figcaption {
+    position: relative;
+    height: auto;
+    justify-content: center;
+    gap: 1rem;
+    inset: auto;
+  }
+  .layer-names {
+    bottom: 60px;
+    font-size: 0.68rem;
+  }
+  .layer-names span {
+    max-width: 13ch;
+    line-height: 1.4;
+    padding: 0.1rem 0.3rem;
+  }
+  .layer-names span:first-child {
+    top: 0;
+    right: -2%;
+  }
+  .layer-names span:nth-child(2) {
+    left: -1%;
+    max-width: 9ch;
+  }
+  .layer-names span:last-child {
+    bottom: 0;
+    right: -2%;
+  }
+  .stack-action {
+    font-size: 0.765rem;
+  }
+}
+
+/* Defer offscreen layout while reserving the section height for scrolling. */
+@media screen {
+  .chapter {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 970px;
+  }
+  #projetos {
+    contain-intrinsic-block-size: auto 2600px;
+  }
+  #skills {
+    contain-intrinsic-block-size: auto 1350px;
+  }
+  #contato {
+    contain-intrinsic-block-size: auto 700px;
+  }
+}
+@media screen and (max-width: 48rem) {
+  .chapter {
+    contain-intrinsic-block-size: auto 1550px;
+  }
+  #projetos {
+    contain-intrinsic-block-size: auto 4050px;
+  }
+  #skills {
+    contain-intrinsic-block-size: auto 2350px;
+  }
+  #contato {
+    contain-intrinsic-block-size: auto 1300px;
+  }
+}
+/* Only artwork tilts. Links, controls and reading columns stay in place. */
+.artboard,
+.skillset,
+#ia-tools summary {
+  position: relative;
+  isolation: isolate;
+}
+.artboard {
+  perspective: 900px;
+}
+.skillset::before,
+#ia-tools summary::before {
+  content: '';
+  position: absolute;
+  inset: 2px -10px;
+  z-index: -1;
+  pointer-events: none;
+  border-left: 2px solid var(--accent);
+  background: #15161a;
+  opacity: 0;
+}
+:is(.skillset, #ia-tools summary):is(:hover, :focus-visible)::before {
+  opacity: 1;
+}
+:is(.skillset, #ia-tools summary):hover b,
+.tool:hover b {
+  color: var(--accent);
+}
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+nav a[aria-current]::after {
+  transform: scaleX(1);
+  width: 1.25rem;
+}
+nav a:hover::after {
+  width: 100%;
+  transform: scaleX(1);
+}
+.filters button {
+  position: relative;
+}
+.filters button[aria-pressed] {
+  border-color: transparent;
+}
+.filters button::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 2px;
+  transform: scaleX(0);
+  background: var(--accent);
+  transform-origin: left;
+}
+.filters button[aria-pressed='true']::after {
+  transform: scaleX(1);
+}
+form :is(input, textarea):focus {
+  background: #191b1e;
+  border-color: var(--accent);
+}
+form :is(input, textarea):user-invalid {
+  border-color: #ff9f8c;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .plane {
+    transition: transform 0.55s var(--ease-out);
+  }
+  .stack-plane {
+    transition: transform 0.45s var(--ease-out);
+  }
+  .layer-names span {
+    animation: mark-in 0.3s 0.15s var(--ease-out) backwards;
+  }
+  .section-head.arrive > div,
+  .job.arrive > div:first-child,
+  .project.arrive > div:first-child,
+  .skillset.arrive > div,
+  .stats.arrive > div:first-child,
+  .education.arrive > div:first-child,
+  .contact.arrive > div:first-child {
+    animation: enter-view 0.46s var(--ease-out) backwards;
+  }
+  :is(.section-head, .job, .project, .skillset, .education, .contact).arrive > :nth-child(2),
+  .stats.arrive > div + div {
+    animation: enter-view 0.52s 0.06s var(--ease-out) backwards;
+  }
+  .stats.arrive > div:nth-child(3) {
+    animation-delay: 0.12s;
+  }
+  .stats.arrive > div:nth-child(4) {
+    animation-delay: 0.18s;
+  }
+  .btn,
+  form input,
+  form textarea {
+    transition:
+      transform 0.22s var(--ease-out),
+      color var(--speed),
+      background-color var(--speed),
+      border-color var(--speed);
+  }
+  nav a::after,
+  .filters button::after {
+    transition:
+      transform 0.25s var(--ease-out),
+      width 0.22s var(--ease-out);
+  }
+  .btn:active {
+    transform: scale(0.982);
+  }
+  .success,
+  [role='alert'],
+  dialog[open],
+  nav.expanded {
+    animation: enter-view 0.24s var(--ease-out);
+  }
+  dialog[open]::backdrop {
+    animation: mark-in 0.16s ease-out;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .stack-plane {
+    transform: rotateX(calc(var(--py, 0) * -7deg)) rotateY(calc(var(--px, 0) * 10deg));
+  }
+  .plane {
+    transform: translate3d(
+      calc(var(--px, 0) * var(--travel)),
+      calc(var(--spread, 0%) + var(--py, 0) * var(--travel)),
+      0
+    );
+  }
+  .wires {
+    --travel: -10px;
+  }
+  .bottom {
+    --travel: 2px;
+  }
+  .middle {
+    --travel: 9px;
+  }
+  .top {
+    --travel: 18px;
+  }
+  .stack-toggle:hover .top {
+    --spread: -2.3%;
+  }
+  .stack-toggle:hover .bottom {
+    --spread: 1.8%;
+  }
+  .stack-toggle[aria-expanded='true'] .top {
+    --spread: -10%;
+  }
+  .stack-toggle[aria-expanded='true'] .bottom {
+    --spread: 9%;
+  }
+  .project-cover {
+    transition:
+      transform 0.42s var(--ease-out),
+      box-shadow 0.4s ease;
+  }
+  .artboard:hover .project-cover {
+    transform: rotateX(calc(var(--py, 0) * -6deg)) rotateY(calc(var(--px, 0) * 7deg))
+      translateZ(8px);
+    box-shadow: calc(var(--px, 0) * -7px) 15px 28px #0006;
+  }
+  .artboard:hover img {
+    transform: translate(calc(var(--px, 0) * 5px), calc(var(--py, 0) * 5px)) scale(1.04);
+  }
+  .skillset::before,
+  #ia-tools summary::before {
+    transition:
+      opacity 0.2s ease,
+      transform 0.35s var(--ease-out);
+    transform: perspective(1000px) rotateY(calc(var(--px, 0) * -1deg))
+      rotateX(calc(var(--py, 0) * 2deg)) translateZ(4px);
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .social a:hover svg,
+  footer a:hover svg,
+  .channels a:hover svg {
+    transform: translateY(-2px);
+  }
+  .nav-cv:hover svg,
+  .resume-top a:hover svg,
+  .actions button:hover svg {
+    transform: translateY(3px);
+  }
+}
+@keyframes mark-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes enter-view {
+  from {
+    opacity: 0.58;
+    transform: translateY(12px);
+  }
+}
+main.anchor-ready .chapter {
+  content-visibility: visible;
+}

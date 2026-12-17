@@ -624,9 +624,7 @@ details[open] .expanded-body {
   font-size: 0.78rem;
   color: var(--ink);
 }
-.project:hover img {
-  transform: scale(1.035);
-}
+
 .project .keywords {
   margin-top: 1.4rem;
 }
@@ -1302,7 +1300,6 @@ dialog::backdrop {
     transition: none !important;
     animation: none !important;
   }
-  .project:hover img,
   .primary:hover svg,
   :is(.contact-cta, .external):hover svg:last-child {
     transform: none;
