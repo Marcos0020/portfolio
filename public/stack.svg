@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" fill="none">
+<defs>
+  <linearGradient id="edge">
+    <stop stop-color="#47484c"/><stop offset=".03" stop-color="#24252a"/><stop offset=".425" stop-color="#151619"/>
+    <stop offset=".475" stop-color="#222326"/><stop offset=".5" stop-color="#38393c"/><stop offset=".535" stop-color="#161719"/>
+    <stop offset=".57" stop-color="#0c0d10"/><stop offset=".955" stop-color="#1a1b1d"/><stop offset="1" stop-color="#393a3d"/>
+  </linearGradient>
+  <linearGradient id="plane" x2=".75" y2="1">
+    <stop stop-color="#505054"/><stop offset=".34" stop-color="#333437"/><stop offset=".73" stop-color="#202124"/><stop offset="1" stop-color="#15161a"/>
+  </linearGradient>
+  <linearGradient id="bevel" x1="0" x2=".3" y2="1">
+    <stop stop-color="#626366"/><stop offset=".57" stop-color="#38393b"/><stop offset="1" stop-color="#929295"/>
+  </linearGradient>
+  <linearGradient id="copper">
+    <stop stop-color="#ba3910"/><stop offset=".1" stop-color="#ff6321"/><stop offset=".36" stop-color="#ff9854"/><stop offset=".5" stop-color="#ffd0a0"/><stop offset=".66" stop-color="#ff772d"/><stop offset="1" stop-color="#ee410e"/>
+  </linearGradient>
+  <radialGradient id="light"><stop stop-color="#ff630e"/><stop offset=".8" stop-color="#d34411"/><stop offset="1" stop-color="#a73913" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="64" height="32" patternUnits="userSpaceOnUse">
+    <path d="M0 0L64 32M0 32L64 0" stroke="#84848b" stroke-width=".65" opacity=".33"/>
+    <circle cx="32" cy="16" r="1" fill="#b1b1b9" opacity=".45"/>
+  </pattern>
+  <radialGradient id="fall"><stop offset=".48" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+  <mask id="soft"><ellipse cx="320" cy="270" rx="328" ry="272" fill="url(#fall)"/></mask>
+  <pattern id="dots" width="10" height="5" patternUnits="userSpaceOnUse">
+    <path d="M0 0L10 5M0 5L10 0" stroke="#ddd" opacity=".12" stroke-width=".4"/>
+    <path d="M5 2h.2" stroke="#b6b7ba" stroke-linecap="round" stroke-width="1"/>
+  </pattern>
+  <pattern id="vent" width="5" height="22" patternUnits="userSpaceOnUse">
+    <rect x="1" y="2" height="18" width="2.5" rx="1" fill="#050608"/><path d="M4 3v15" stroke="#555" stroke-width=".6"/>
+  </pattern>
+  <path id="diamond" d="M144 -10 300 -88Q320 -98 340 -88L496 -10Q516 0 496 10L340 88Q320 98 300 88L144 10Q124 0 144 -10Z"/>
+  <path id="seam" d="M134 0Q134 5 144 10L300 88Q320 98 340 88L496 10Q506 5 506 0"/>
+  <g id="disk">
+    <path d="M134 0V34Q134 39 144 44L300 122Q320 132 340 122L496 44Q506 39 506 34V0" fill="url(#edge)" stroke="#353538"/>
+    <use href="#seam" y="32" stroke="#090a0a" stroke-width="3"/>
+    <use href="#seam" y="31" stroke="#474749" stroke-width=".65"/>
+    <use href="#diamond" fill="url(#plane)" stroke="url(#bevel)" stroke-width="1.4"/>
+    <use href="#diamond" fill="url(#dots)" opacity=".4"/>
+    <use href="#seam" y="2" stroke="#17181a"/>
+    <rect x="0" y="0" width="80" height="22" fill="url(#vent)" transform="matrix(1 -.5 0 1 397 61)"/>
+    <g transform="matrix(1 .5 0 1 160 30)">
+      <rect width="105" height="10" rx="4" fill="#101013" stroke="#393a3d"/>
+      <rect x="4" y="3" width="74" height="4" rx="2" fill="#050608"/>
+      <circle cx="86" cy="5" r="2" fill="#f96428"/><circle cx="94" cy="5" r="2" fill="#ffac69"/>
+    </g>
+    <path d="M276 89l13 6M276 93l13 6M276 97l13 6" stroke="#888" stroke-width=".8"/>
+  </g>
+  <g id="core">
+    <use href="#disk"/>
+    <use href="#diamond" fill="url(#light)" opacity=".58"/>
+    <g transform="translate(32,-11) scale(.9)">
+      <use href="#diamond" fill="#682310" stroke="#ff742a"/>
+      <use href="#seam" y="3" stroke="url(#copper)" stroke-width="5"/>
+      <use href="#seam" y="3" stroke="#ffc096" stroke-width="1.5"/>
+      <use href="#diamond" y="-16" fill="#231717" stroke="#e9632e" stroke-width="1.4"/>
+      <use href="#seam" y="-12" stroke="#fd6525"/>
+    </g>
+  </g>
+  <path id="cross" d="M-5 0H5M0 -5V5" stroke="#aeaeae" stroke-width="1"/>
+  <g id="node"><circle r="6" stroke="#ff7335" opacity=".42"/><circle r="2.5" fill="#ff7946"/></g>
+</defs>
+<path fill="url(#grid)" mask="url(#soft)" d="M0 0H640V540H0z"/>
+<g stroke="#969699" stroke-width=".8" stroke-dasharray="3 5" opacity=".75">
+  <path d="M320 12V522M75 140v260M565 140v260M134 91v329M506 91v329M40 181l560 280M40 461l560-280M320 24 46 161l274 137 274-137Z"/>
+</g>
+<g stroke="#cc6032" stroke-width=".9">
+  <path d="M53 348l61-30v-29l60-30M521 176l45-23v-39l40-20M449 362l92 46h54M205 129l-78-39H61M320 431v65l66 33"/>
+  <path d="M196 439l-56 28H78M497 290l67-34h45M126 208l-43-21H30"/>
+</g>
+<use href="#cross" x="75" y="147"/><use href="#cross" x="565" y="381"/><use href="#cross" x="320" y="24"/><use href="#cross" x="320" y="502"/>
+<use href="#cross" x="75" y="393"/><use href="#cross" x="565" y="147"/>
+<use href="#node" x="53" y="348"/><use href="#node" x="541" y="408"/><use href="#node" x="127" y="90"/><use href="#node" x="566" y="114"/>
+<use href="#node" x="140" y="467"/><use href="#node" x="564" y="256"/>
+<use href="#core" y="337"/><use href="#core" y="251"/><use href="#disk" y="165"/>
+<g transform="translate(32 165) scale(.9)">
+  <use href="#diamond" stroke="#121315" stroke-width="2"/>
+  <use href="#diamond" y="1.5" stroke="#565659" stroke-width=".9"/>
+</g>
+<g transform="translate(320 165) scale(.71 .355) rotate(-45)">
+  <rect x="-114" y="-114" width="228" height="228" rx="20" fill="#242528" stroke="#525356" stroke-width="2"/>
+  <rect x="-106" y="-106" width="212" height="212" rx="16" fill="#18191c" stroke="#101113" stroke-width="6"/>
+  <rect x="-101" y="-101" width="202" height="202" rx="14" fill="url(#plane)" stroke="#ff7944" stroke-width="2"/>
+  <g fill="url(#copper)">
+    <ellipse cy="-42" rx="58" ry="23"/>
+    <path id="db" d="M-58 -24C-37 -3 37 -3 58 -24V0C58 33 -58 33 -58 0Z"/>
+    <use href="#db" y="41"/>
+  </g>
+</g>
+<g stroke="#fc8751" stroke-width="1.2"><path d="M250 180l-33 16m25-20-33 16m24-20-33 16M390 150l33-16m-25 20 33-16m-24 20 33-16"/></g>
+<path d="M322 72v-8M503 165h8M134 165h-8M320 256v10" stroke="#ff8d54" stroke-width="2"/>
+</svg>

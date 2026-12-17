@@ -15,9 +15,12 @@ export function App() {
   const [resumeModalOpen, setResumeModalOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#070b18] text-zinc-100 font-sans selection:bg-zinc-200 selection:text-zinc-950 antialiased">
+    <>
+      <a className="skip" href="#conteudo">
+        Pular para o conteúdo
+      </a>
       <Navbar onOpenResumeModal={() => setResumeModalOpen(true)} />
-      <main>
+      <main id="conteudo" tabIndex={-1}>
         <HeroSection onOpenResumeModal={() => setResumeModalOpen(true)} />
         <AboutSection />
         <ExperienceSection />
@@ -28,11 +31,8 @@ export function App() {
         <ContactSection onOpenResumeModal={() => setResumeModalOpen(true)} />
       </main>
       <Footer />
-      <ResumeModal
-        isOpen={resumeModalOpen}
-        onClose={() => setResumeModalOpen(false)}
-      />
-    </div>
+      <ResumeModal isOpen={resumeModalOpen} onClose={() => setResumeModalOpen(false)} />
+    </>
   );
 }
 
